@@ -1,0 +1,15 @@
+{
+  "name": "triflow-mediasoup-sfu",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --env-file=../.env src/server.js",
+    "start": "node src/server.js",
+    "check": "node --check src/server.js"
+  },
+  "dependencies": {
+    "mediasoup": "^3.32.2",
+    "ws": "^8.23.0"
+  }
+}

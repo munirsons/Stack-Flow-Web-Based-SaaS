@@ -1,0 +1,16 @@
+# For Node.js projects
+node_modules/
+.env
+dist/
+build/
+*.log
+
+# For React/Vue/Angular
+.DS_Store
+coverage/
+.idea/
+.vscode/
+
+# For general frontend
+*.tmp
+*.cache

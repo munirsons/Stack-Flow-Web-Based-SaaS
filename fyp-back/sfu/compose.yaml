@@ -1,0 +1,18 @@
+services:
+  sfu:
+    build:
+      context: .
+    environment:
+      DEVNEXUS_JWT_SECRET_KEY: ${DEVNEXUS_JWT_SECRET_KEY:?Set DEVNEXUS_JWT_SECRET_KEY in fyp-back/.env}
+      DEVNEXUS_JWT_ALGORITHM: ${DEVNEXUS_JWT_ALGORITHM:-HS256}
+      SFU_PORT: "8001"
+      SFU_ALLOWED_ORIGINS: ${SFU_ALLOWED_ORIGINS:-http://localhost:5173,http://127.0.0.1:5173}
+      MEDIASOUP_LISTEN_IP: 0.0.0.0
+      MEDIASOUP_ANNOUNCED_ADDRESS: ${MEDIASOUP_ANNOUNCED_ADDRESS:-127.0.0.1}
+      MEDIASOUP_MIN_PORT: "40000"
+      MEDIASOUP_MAX_PORT: "40100"
+    ports:
+      - "127.0.0.1:8001:8001/tcp"
+      - "127.0.0.1:40000-40100:40000-40100/tcp"
+      - "127.0.0.1:40000-40100:40000-40100/udp"
+    init: true
